@@ -2,6 +2,8 @@
 
 int main()
 {
-	std::cout << "Hello!\n";
+	std::cout << "Laboratory work #8. GIT:3\n";
+	std::cout << "Variant #9. Phone conversations\n";
+	std::cout << "Author: Patafeev Kirill\n";
 	return 0;
 }
