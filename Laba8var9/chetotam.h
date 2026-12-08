@@ -14,7 +14,7 @@ struct date
 	int year;
 };
 
-struct time
+struct timee
 {
 	int hour;
 	int minute;
@@ -35,7 +35,8 @@ struct chetotam
 {
 	number number;
 	date date;
-	time time;
+	timee timee_call;
+	timee timee_cont;
 	rate rate;
 	price price;
 };
