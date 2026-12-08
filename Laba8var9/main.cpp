@@ -10,7 +10,8 @@ int main()
 	SetConsoleOutputCP(CP_UTF8);
 	std::cout << "Лабораторная работа #8. GIT:3\n";
 	std::cout << "Вариант #9. Телефонные разговоры\n";
-	std::cout << "Автор: Патафеев Кирилл\n\n";
+	std::cout << "Автор: Патафеев Кирилл\n";
+	std::cout << "Группа: 26ПИнж1д\n\n";
 	chetotam* subscriptions[MAX_FILE_ROWS_COUNT];
 	int size;
 	try
@@ -49,5 +50,9 @@ int main()
 	{
 		std::cout << error << '\n';
 	}
+	std::cout << "Laboratory work #8. GIT:3\n";
+	std::cout << "Variant #9. Phone conversations\n";
+	std::cout << "Author: Patafeev Kirill\n";
+	std::cout << "Group: 26PIng1d\n";
 	return 0;
 }
