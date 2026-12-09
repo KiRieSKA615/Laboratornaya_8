@@ -4,6 +4,7 @@
 #include "chetotam.h"
 #include "file_reader.h"
 #include "constants.h"
+#include "filtera.h"
 
 int main()
 {
@@ -39,8 +40,48 @@ int main()
 			std::cout << "Цена тарифа за одну минуту.: ";
 			std::cout << subscriptions[i]->price.price << '\n';
 			std::cout << '\n';
-			std::cout << '\n';
 		}
+		std::cout << '\n';
+		std::cout << "-+-+-+ Телефонные разговоры по тарифу <<Мобильный>> +-+-+-\n\n";
+		int size_1 = 0;
+		chetotam** result_1 = filter_data(subscriptions, size, check_mobile, size_1);
+		for (int i = 0; i < size_1; i++)
+		{
+			std::cout << result_1[i]->number.number << " "
+				<< std::setw(2) << std::setfill('0') << result_1[i]->date.day << '.'
+				<< std::setw(2) << std::setfill('0') << result_1[i]->date.month << '.'
+				<< std::setw(4) << std::setfill('0') << result_1[i]->date.year << ' '
+				<< std::setw(2) << std::setfill('0') << result_1[i]->timee_call.hour << ':'
+				<< std::setw(2) << std::setfill('0') << result_1[i]->timee_call.minute << ':'
+				<< std::setw(2) << std::setfill('0') << result_1[i]->timee_call.second << ' '
+				<< std::setw(2) << std::setfill('0') << result_1[i]->timee_cont.hour << ':'
+				<< std::setw(2) << std::setfill('0') << result_1[i]->timee_cont.minute << ':'
+				<< std::setw(2) << std::setfill('0') << result_1[i]->timee_cont.second << ' '
+				<< result_1[i]->rate.rate << " " << result_1[i]->price.price << "\n";
+
+		}
+		delete[] result_1;
+		std::cout << "\n";
+		std::cout << "\n";
+		std::cout << "-+-+-+ Телефонные разговоры в ноябре 2021 +-+-+-\n\n";
+		int size_2 = 0;
+		chetotam** result_2 = filter_data(subscriptions, size, check_noyabr, size_2);
+		for (int i = 0; i < size_2; i++)
+		{
+			std::cout << result_2[i]->number.number << " "
+				<< std::setw(2) << std::setfill('0') << result_2[i]->date.day << '.'
+				<< std::setw(2) << std::setfill('0') << result_2[i]->date.month << '.'
+				<< std::setw(4) << std::setfill('0') << result_2[i]->date.year << ' '
+				<< std::setw(2) << std::setfill('0') << result_2[i]->timee_call.hour << ':'
+				<< std::setw(2) << std::setfill('0') << result_2[i]->timee_call.minute << ':'
+				<< std::setw(2) << std::setfill('0') << result_2[i]->timee_call.second << ' '
+				<< std::setw(2) << std::setfill('0') << result_2[i]->timee_cont.hour << ':'
+				<< std::setw(2) << std::setfill('0') << result_2[i]->timee_cont.minute << ':'
+				<< std::setw(2) << std::setfill('0') << result_2[i]->timee_cont.second << ' '
+				<< result_2[i]->rate.rate << " " << result_2[i]->price.price << "\n";
+
+		}
+		delete[] result_2;
 		for (int i = 0; i < size; i++)
 		{
 			delete subscriptions[i];
