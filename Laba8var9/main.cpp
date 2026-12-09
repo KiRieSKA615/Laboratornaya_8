@@ -5,6 +5,7 @@
 #include "file_reader.h"
 #include "constants.h"
 #include "filtera.h"
+#include "sort.h"
 
 int main()
 {
@@ -82,6 +83,50 @@ int main()
 
 		}
 		delete[] result_2;
+
+		std::cout << "\n\n";
+		std::cout << "+-+-+ Сортировка данных +-+-+\n\n";
+		void (*sort_functions[])(chetotam * [], int, int (*)(chetotam*, chetotam*)) = { heap_sort, quick_sort };
+		int (*compare_functions[])(chetotam*, chetotam*) = { compare_duration, compare_nubmer_cost };
+		int sort_choice = 0;
+		int criteria_choice = 0;
+		std::cout << "Выберите метод сортировки:\n";
+		std::cout << "1. Пирамидальная сортировка (Heap sort)\n";
+		std::cout << "2. Быстрая сортировка (Quick sort)\n";
+		std::cout << "Ваш выбор: ";
+		std::cin >> sort_choice;
+		std::cout << "\nВыберите критерий сортировки:\n";
+		std::cout << "1. По убыванию продолжительности разговора\n";
+		std::cout << "2. По возрастанию номера телефона (и убыванию стоимости)\n";
+		std::cout << "Ваш выбор: ";
+		std::cin >> criteria_choice;
+		if (sort_choice >= 1 && sort_choice <= 2 && criteria_choice >= 1 && criteria_choice <= 2)
+		{
+			auto selected_sort = sort_functions[sort_choice - 1];
+			auto selected_compare = compare_functions[criteria_choice - 1];
+			selected_sort(subscriptions, size, selected_compare);
+			std::cout << "\n+-+-+ Результат сортировки +-+-+\n\n";
+			for (int i = 0; i < size; i++)
+			{
+				std::cout << subscriptions[i]->number.number << " "
+					<< std::setw(2) << std::setfill('0') << subscriptions[i]->date.day << '.'
+					<< std::setw(2) << std::setfill('0') << subscriptions[i]->date.month << '.'
+					<< std::setw(4) << std::setfill('0') << subscriptions[i]->date.year << ' '
+					<< std::setw(2) << std::setfill('0') << subscriptions[i]->timee_call.hour << ':'
+					<< std::setw(2) << std::setfill('0') << subscriptions[i]->timee_call.minute << ':'
+					<< std::setw(2) << std::setfill('0') << subscriptions[i]->timee_call.second << ' '
+					<< std::setw(2) << std::setfill('0') << subscriptions[i]->timee_cont.hour << ':'
+					<< std::setw(2) << std::setfill('0') << subscriptions[i]->timee_cont.minute << ':'
+					<< std::setw(2) << std::setfill('0') << subscriptions[i]->timee_cont.second << ' '
+					<< subscriptions[i]->rate.rate << " " << subscriptions[i]->price.price << "\n";
+			}
+		}
+		else
+		{
+			std::cout << "\nВведен неверный пункт.\n";
+		}
+
+
 		for (int i = 0; i < size; i++)
 		{
 			delete subscriptions[i];
@@ -97,3 +142,4 @@ int main()
 	std::cout << "Group: 26PIng1d\n";
 	return 0;
 }
+//Починить сортировку по номеру//
