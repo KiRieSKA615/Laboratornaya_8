@@ -23,7 +23,7 @@ int compare_nubmer_cost(chetotam* a, chetotam* b)
 	double cost_a = a->price.price;
 	double cost_b = b->price.price;
 	if (cost_a > cost_b) return -1;
-	if (cost_b < cost_a) return 1;
+	if (cost_b > cost_a) return 1;
 	return 0;
 }
 
@@ -49,17 +49,18 @@ void heapify(chetotam* array[], int size, int i, int (*compare)(chetotam* a, che
 
 void heap_sort(chetotam* array[], int size, int (*compare)(chetotam* a, chetotam* b))
 {
-	for (int i = size / 2 - 1; i > 0; i--)
+	for (int i = size / 2 - 1; i >= 0; i--)
 	{
 		heapify(array, size, i, compare);
 	}
 	for (int i = size - 1; i > 0; i--)
 	{
+		std::swap(array[0], array[i]);
 		heapify(array, i, 0, compare);
 	}
 }
 
-void quick_sort_recursive(chetotam* array[], int high, int low, int (*compare)(chetotam* a, chetotam* b))
+void quick_sort_recursive(chetotam* array[], int low, int high, int (*compare)(chetotam* a, chetotam* b))
 {
 	if (low >= high) return;
 	chetotam* pivot = array[(low + high) / 2];
@@ -82,7 +83,7 @@ void quick_sort_recursive(chetotam* array[], int high, int low, int (*compare)(c
 	}
 	if (i < high)
 	{
-		quick_sort_recursive(array, high, i, compare);
+		quick_sort_recursive(array, i, high, compare);
 	}
 }
 
