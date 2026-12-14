@@ -6,6 +6,7 @@
 #include "constants.h"
 #include "filtera.h"
 #include "sort.h"
+#include "process.h"
 
 int main()
 {
@@ -84,6 +85,12 @@ int main()
 		}
 		delete[] result_2;
 
+		std::cout << "\n";
+		std::cout << "\n";
+		std::cout << "-+-+-+ Средняя стоимость 1 секунды разговора +-+-+-\n\n";
+		double secundy = secundu(subscriptions, size);
+		std::cout << "Средняя стоимость 1 секунды разговора:" << secundy;
+
 		std::cout << "\n\n";
 		std::cout << "+-+-+ Сортировка данных +-+-+\n\n";
 		void (*sort_functions[])(chetotam * [], int, int (*)(chetotam*, chetotam*)) = { heap_sort, quick_sort };
@@ -142,4 +149,3 @@ int main()
 	std::cout << "Group: 26PIng1d\n";
 	return 0;
 }
-//Починить сортировку по номеру//
